@@ -73,8 +73,13 @@ export class MarkFailedAttemptUseCase
       // 4. Cập nhật số lần giao thất bại
       order.recordFailedAttempt(input.failureReason);
 
-      // Nếu khách từ chối nhận hàng (CUSTOMER_REJECTED), chuyển thẳng sang RETURN_PENDING
-      if (input.failureReason === DELIVERY_FAILURE_REASON.CUSTOMER_REJECTED) {
+      // Nếu khách từ chối nhận hàng (CUSTOMER_REJECTED), chuyển thẳng sang RETURN_PENDING.
+      // Ở lần giao cuối, recordFailedAttempt() đã tự chuyển đơn sang RETURN_PENDING;
+      // gọi markReturnPending() thêm lần nữa sẽ ném InvalidStatusTransition (RETURN_PENDING → RETURN_PENDING).
+      if (
+        input.failureReason === DELIVERY_FAILURE_REASON.CUSTOMER_REJECTED &&
+        order.getCurrentStatus() !== ORDER_STATUS.RETURN_PENDING
+      ) {
         order.markReturnPending();
       }
 
