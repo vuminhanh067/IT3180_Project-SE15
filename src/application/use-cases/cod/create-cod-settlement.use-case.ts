@@ -84,6 +84,12 @@ export class CreateCODSettlementUseCase
         return failure('Trạm giao nhận không tồn tại trên hệ thống');
       }
 
+      // 3a. Chống cộng trùng trong cùng một phiên: mỗi đơn chỉ được xuất hiện một lần
+      const uniqueOrderIds = new Set(input.orderIds.map((id) => String(id)));
+      if (uniqueOrderIds.size !== input.orderIds.length) {
+        return failure('Danh sách đơn hàng nộp COD bị lặp: mỗi đơn chỉ được nộp một lần trong một phiên');
+      }
+
       // 3. Chống COD Double-Spending: Kiểm tra nguyên tử tại CSDL xem các đơn hàng đã nằm trong phiên đối soát khả dụng nào chưa
       const alreadySettledOrderIds = await this.codSettlementRepository.hasOrdersInActiveSettlement(input.orderIds);
       if (alreadySettledOrderIds.length > 0) {
