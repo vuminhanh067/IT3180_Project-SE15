@@ -96,10 +96,13 @@ export class AssignOrdersToShipperUseCase
         }
 
         const currentStatus = order.getCurrentStatus();
-        if (
-          currentStatus !== ORDER_STATUS.AT_HUB &&
-          currentStatus !== ORDER_STATUS.FAILED_ATTEMPT
-        ) {
+        // ===== DR SE_18 – LỖI 3 (L3, UC16) =====
+        // BR-04.02.02: chỉ gán các đơn đang AT_HUB. Sơ đồ trạng thái: FAILED_ATTEMPT → AT_HUB → OUT_FOR_DELIVERY.
+        // Dòng LỖI cho cả FAILED_ATTEMPT đi giao thẳng; repository Prisma (assignOrdersBatch) dùng updateMany
+        // ghi thẳng OUT_FOR_DELIVERY, bỏ qua máy trạng thái của entity và ghi log previousStatus = AT_HUB sai sự thật.
+        // Cách sửa: thêm // vào đầu dòng LỖI, xóa // ở đầu dòng SỬA.
+        if (currentStatus !== ORDER_STATUS.AT_HUB && currentStatus !== ORDER_STATUS.FAILED_ATTEMPT) { // DÒNG LỖI
+        // if (currentStatus !== ORDER_STATUS.AT_HUB) { // DÒNG SỬA
           errors.push({
             orderId,
             reason: `Đơn hàng đang ở trạng thái "${currentStatus}", không thể gán đi giao`,
