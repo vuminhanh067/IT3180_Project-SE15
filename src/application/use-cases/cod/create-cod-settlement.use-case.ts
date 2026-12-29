@@ -84,6 +84,15 @@ export class CreateCODSettlementUseCase
         return failure('Trạm giao nhận không tồn tại trên hệ thống');
       }
 
+      // ===== DR SE_18 – LỖI 2 (L2, UC22) =====
+      // Vòng lặp bên dưới cộng tiền COD theo TỪNG id trong danh sách, nên [A, A, B] tính đơn A hai lần.
+      // Kiểm tra chống double-spending (bước 3) chỉ so với CSDL, không so các id trong cùng một yêu cầu.
+      // Cách sửa: chọn 4 dòng bên dưới rồi bấm Ctrl+/ để bỏ comment.
+      // const uniqueOrderIds = new Set(input.orderIds.map((id) => String(id)));
+      // if (uniqueOrderIds.size !== input.orderIds.length) {
+      //   return failure('Danh sách đơn hàng nộp COD bị lặp: mỗi đơn chỉ được nộp một lần trong một phiên');
+      // }
+
       // 3. Chống COD Double-Spending: Kiểm tra nguyên tử tại CSDL xem các đơn hàng đã nằm trong phiên đối soát khả dụng nào chưa
       const alreadySettledOrderIds = await this.codSettlementRepository.hasOrdersInActiveSettlement(input.orderIds);
       if (alreadySettledOrderIds.length > 0) {
