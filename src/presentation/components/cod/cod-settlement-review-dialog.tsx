@@ -42,10 +42,20 @@ export const CODSettlementReviewDialog: React.FC<CODSettlementReviewDialogProps>
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // ===== DR SE_18 – LỖI E (L2, UC22 – từ chối phiên nộp COD) =====
+    // Nói ngắn gọn: ô lý do có required nhưng gõ dấu cách là lọt, rồi giao diện TỰ ĐIỀN lý do có sẵn
+    // mà quản lý không hề viết → vi phạm quy tắc "bắt buộc nhập lý do khi từ chối" (ReviewCODSettlementInputSchema).
+    // Sửa: (1) bỏ comment 4 dòng kiểm tra bên dưới; (2) thêm // vào DÒNG LỖI, xóa // ở DÒNG SỬA.
+    // if (action === 'REJECT' && !rejectionReason.trim()) {
+    //   alert('Bắt buộc nhập lý do từ chối cho Shipper');
+    //   return;
+    // }
+
     const payload: ReviewCODSettlementInputDTO = {
       settlementId: settlement.id,
       action,
-      rejectionReason: action === 'REJECT' ? rejectionReason.trim() || 'Lệch số tiền thực tế hoặc có sai sót' : undefined,
+      rejectionReason: action === 'REJECT' ? rejectionReason.trim() || 'Lệch số tiền thực tế hoặc có sai sót' : undefined, // DÒNG LỖI
+      // rejectionReason: action === 'REJECT' ? rejectionReason.trim() : undefined, // DÒNG SỬA
     };
 
     await onReview(payload);
