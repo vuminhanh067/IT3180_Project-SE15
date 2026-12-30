@@ -121,6 +121,11 @@ export default function ShipperDeliveriesPage() {
       },
       onError: (err) => {
         playError();
+        // ===== DR SE_18 – LỖI A (L2, UC19 – giao diện Shipper) =====
+        // Nói ngắn gọn: báo thất bại bị lỗi thì hộp thoại vẫn mở, thông báo lỗi lại hiện PHÍA SAU hộp thoại
+        // → shipper tưởng nút không bấm được và không biết lý do. (onSuccess có đóng hộp thoại, onError thì không.)
+        // Sửa: xóa // ở đầu dòng SỬA bên dưới để đóng hộp thoại khi có lỗi, cho thông báo đỏ hiện ra.
+        // setIsFailModalOpen(false); // DÒNG SỬA
         setNotification({
           type: 'error',
           message: `Không thể ghi nhận giao thất bại: ${err}`,
