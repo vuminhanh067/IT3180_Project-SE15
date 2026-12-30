@@ -255,7 +255,8 @@ export class AppContainer {
         )),
       toggleStaffStatus: (): ToggleStaffStatusUseCase =>
         (this._toggleStaffStatusUseCase ??= new ToggleStaffStatusUseCase(
-          this.userRepository
+          this.userRepository,
+          this.orderRepository
         )),
       assignShipperZone: (): AssignShipperZoneUseCase =>
         (this._assignShipperZoneUseCase ??= new AssignShipperZoneUseCase(

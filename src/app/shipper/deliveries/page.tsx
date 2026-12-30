@@ -93,6 +93,8 @@ export default function ShipperDeliveriesPage() {
       },
       onError: (err) => {
         playError();
+        // ===== DR SE_18 – LỖI A (chỗ thứ 2: hộp thoại Giao Thành Công) – cùng nguyên nhân =====
+        // setIsSuccessModalOpen(false); // DÒNG SỬA
         setNotification({
           type: 'error',
           message: `Không thể hoàn tất giao hàng: ${err}`,

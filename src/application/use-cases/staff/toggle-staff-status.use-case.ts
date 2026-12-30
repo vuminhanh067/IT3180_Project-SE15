@@ -8,6 +8,8 @@ import type { IUseCase } from '../../interfaces/use-case.interface';
 import { type Result, success, failure } from '../../interfaces/result.interface';
 import type { SecurityContext } from '../../interfaces/security-context.interface';
 import type { IUserRepository } from '../../../domain/interface/repositories/user.repository.interface';
+import type { IOrderRepository } from '../../../domain/interface/repositories/order.repository.interface';
+import { ORDER_STATUS } from '../../../domain/constants/order-status.constant';
 import { type ToggleStaffStatusInputDTO } from '../../dtos/staff.dto';
 import { USER_ROLE } from '../../../domain/constants/roles.constant';
 import { USER_STATUS, type UserStatus } from '../../../domain/constants/user-status.constant';
@@ -15,7 +17,10 @@ import { USER_STATUS, type UserStatus } from '../../../domain/constants/user-sta
 export class ToggleStaffStatusUseCase
   implements IUseCase<ToggleStaffStatusInputDTO, Result<{ id: string; status: UserStatus }, string>>
 {
-  constructor(private readonly userRepository: IUserRepository) {}
+  constructor(
+    private readonly userRepository: IUserRepository,
+    private readonly orderRepository?: IOrderRepository
+  ) {}
 
   public async execute(
     input: ToggleStaffStatusInputDTO,
@@ -48,6 +53,20 @@ export class ToggleStaffStatusUseCase
       } else if (securityContext.role !== USER_ROLE.ADMIN) {
         return failure('Bạn không có quyền thay đổi trạng thái tài khoản nhân sự');
       }
+
+      // ===== DR SE_18 – LỖI B (L3, UC07 – khóa tài khoản nhân sự) =====
+      // Nói ngắn gọn: khóa Shipper đang cầm đơn đi giao / cầm tiền COD chưa nộp vẫn được → đơn kẹt ở
+      // OUT_FOR_DELIVERY (không nhập kho lại được), tiền COD không ai nộp. Bưu cục thì có kiểm tra (toggle-hub-status),
+      // nhân sự thì không.
+      // Sửa: chọn 8 dòng bên dưới (từ // if đến // })  rồi bấm Ctrl+/ để bỏ comment.
+      // if (targetUser.getRole() === USER_ROLE.SHIPPER && input.status !== USER_STATUS.ACTIVE && this.orderRepository) {
+      //   const shipperId = String(targetUser.getId());
+      //   const holdingOrders = await this.orderRepository.findByShipperAndStatus(shipperId, ORDER_STATUS.OUT_FOR_DELIVERY);
+      //   const unsettledCodOrders = await this.orderRepository.findUnsettledCodOrdersByShipper(shipperId);
+      //   if (holdingOrders.length > 0 || unsettledCodOrders.length > 0) {
+      //     return failure(`Không thể khóa Shipper đang giữ ${holdingOrders.length} đơn đang giao và ${unsettledCodOrders.length} đơn COD chưa nộp tiền`);
+      //   }
+      // }
 
       // 3. Thực hiện chuyển đổi trạng thái
       if (input.status === USER_STATUS.ACTIVE) {
