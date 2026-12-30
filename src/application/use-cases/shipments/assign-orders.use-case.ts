@@ -96,7 +96,7 @@ export class AssignOrdersToShipperUseCase
         }
 
         const currentStatus = order.getCurrentStatus();
-        // ===== DR SE_18 – LỖI 3 (L3, UC16) =====
+        // ===== DR SE_18 – LỖI 04 (L3, UC16) =====
         // Nói ngắn gọn: giao thất bại thì đơn phải VỀ KHO trước rồi mới được giao lại.
         // Code cũ cho giao lại ngay khi đơn chưa về kho → sửa: chỉ cho giao đơn đã về kho (AT_HUB).
         // BR-04.02.02: chỉ gán các đơn đang AT_HUB. Sơ đồ trạng thái: FAILED_ATTEMPT → AT_HUB → OUT_FOR_DELIVERY.

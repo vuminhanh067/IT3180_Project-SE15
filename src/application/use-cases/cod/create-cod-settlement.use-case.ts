@@ -84,7 +84,7 @@ export class CreateCODSettlementUseCase
         return failure('Trạm giao nhận không tồn tại trên hệ thống');
       }
 
-      // ===== DR SE_18 – LỖI 2 (L2, UC22) =====
+      // ===== DR SE_18 – LỖI 02 (L2, UC22) =====
       // Nói ngắn gọn: gửi một đơn 2 lần trong cùng danh sách thì tiền COD của đơn đó bị cộng 2 lần.
       // Sửa: danh sách có đơn trùng thì từ chối.
       // Vòng lặp bên dưới cộng tiền COD theo TỪNG id trong danh sách, nên [A, A, B] tính đơn A hai lần.

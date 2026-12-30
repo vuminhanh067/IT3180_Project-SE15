@@ -54,7 +54,7 @@ export class ToggleStaffStatusUseCase
         return failure('Bạn không có quyền thay đổi trạng thái tài khoản nhân sự');
       }
 
-      // ===== DR SE_18 – LỖI B (L3, UC07 – khóa tài khoản nhân sự) =====
+      // ===== DR SE_18 – LỖI 06 (L3, UC07 – khóa tài khoản nhân sự) =====
       // Nói ngắn gọn: khóa Shipper đang cầm đơn đi giao / cầm tiền COD chưa nộp vẫn được → đơn kẹt ở
       // OUT_FOR_DELIVERY (không nhập kho lại được), tiền COD không ai nộp. Bưu cục thì có kiểm tra (toggle-hub-status),
       // nhân sự thì không.

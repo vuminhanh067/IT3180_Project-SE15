@@ -93,7 +93,7 @@ export default function ShipperDeliveriesPage() {
       },
       onError: (err) => {
         playError();
-        // ===== DR SE_18 – LỖI A (chỗ thứ 2: hộp thoại Giao Thành Công) – cùng nguyên nhân =====
+        // ===== DR SE_18 – LỖI 05 (chỗ thứ 2: hộp thoại Giao Thành Công) – cùng nguyên nhân =====
         // setIsSuccessModalOpen(false); // DÒNG SỬA
         setNotification({
           type: 'error',
@@ -123,7 +123,7 @@ export default function ShipperDeliveriesPage() {
       },
       onError: (err) => {
         playError();
-        // ===== DR SE_18 – LỖI A (L2, UC19 – giao diện Shipper) =====
+        // ===== DR SE_18 – LỖI 05 (L2, UC19 – giao diện Shipper) =====
         // Nói ngắn gọn: báo thất bại bị lỗi thì hộp thoại vẫn mở, thông báo lỗi lại hiện PHÍA SAU hộp thoại
         // → shipper tưởng nút không bấm được và không biết lý do. (onSuccess có đóng hộp thoại, onError thì không.)
         // Sửa: xóa // ở đầu dòng SỬA bên dưới để đóng hộp thoại khi có lỗi, cho thông báo đỏ hiện ra.
