@@ -75,6 +75,8 @@ export class MarkFailedAttemptUseCase
 
       // Nếu khách từ chối nhận hàng (CUSTOMER_REJECTED), chuyển thẳng sang RETURN_PENDING
       // ===== DR SE_18 – LỖI 1 (L3, UC19) =====
+      // Nói ngắn gọn: lần giao thứ 3 thì đơn ĐÃ tự chuyển sang chờ hoàn hàng, code lại chuyển thêm lần nữa → báo lỗi, đơn kẹt.
+      // Sửa: chỉ chuyển sang chờ hoàn hàng khi đơn CHƯA ở trạng thái đó.
       // Ở lần giao thứ 3, recordFailedAttempt() ở trên ĐÃ chuyển đơn sang RETURN_PENDING.
       // Dòng LỖI gọi markReturnPending() thêm lần nữa → RETURN_PENDING → RETURN_PENDING → ném lỗi, đơn bị kẹt.
       // Cách sửa: thêm // vào đầu dòng LỖI, xóa // ở đầu dòng SỬA.
